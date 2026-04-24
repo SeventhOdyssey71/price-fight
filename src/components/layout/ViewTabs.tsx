@@ -1,7 +1,6 @@
 import { useUIStore, type Timeframe } from '@/stores/uiStore'
 import { BattleCanvas } from '@/components/battle/BattleCanvas'
 import { TransactionsTable } from '@/components/transactions/TransactionsTable'
-import { ChartView } from '@/components/chart/ChartView'
 
 const timeframes: { value: Timeframe; label: string }[] = [
   { value: 'm5', label: '5m' },
@@ -18,14 +17,10 @@ export function ViewTabs() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      {/* Tab bar */}
       <div className="flex items-center justify-between px-4 py-1.5 flex-shrink-0">
         <div className="flex items-center bg-white/[0.03] rounded-lg p-0.5">
           <TabBtn active={activeView === 'visuals'} onClick={() => setActiveView('visuals')}>
             Visuals
-          </TabBtn>
-          <TabBtn active={activeView === 'chart'} onClick={() => setActiveView('chart')}>
-            Chart
           </TabBtn>
           <TabBtn active={activeView === 'display'} onClick={() => setActiveView('display')}>
             Display
@@ -49,11 +44,8 @@ export function ViewTabs() {
         </div>
       </div>
 
-      {/* Content — fills remaining viewport */}
       <div className="flex-1 min-h-0">
-        {activeView === 'visuals' && <BattleCanvas />}
-        {activeView === 'chart' && <ChartView />}
-        {activeView === 'display' && <TransactionsTable />}
+        {activeView === 'visuals' ? <BattleCanvas /> : <TransactionsTable />}
       </div>
     </div>
   )

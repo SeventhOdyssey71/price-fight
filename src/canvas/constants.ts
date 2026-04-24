@@ -28,7 +28,7 @@ export const PROJECTILE = {
 }
 
 export const ANIMATION = {
-  dequeueIntervalMs: 350,
-  fastDequeueIntervalMs: 150,
+  dequeueIntervalMs: 280,
+  fastDequeueIntervalMs: 120,
   queueThreshold: 30,
 }

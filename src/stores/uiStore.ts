@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type ViewMode = 'visuals' | 'chart' | 'display'
+export type ViewMode = 'visuals' | 'display'
 export type Timeframe = 'm5' | 'h1' | 'h6' | 'h24'
 
 interface UIStore {

@@ -10,8 +10,8 @@ export function useTrades(poolAddress: string | null) {
     queryKey: ['trades', poolAddress],
     queryFn: () => getPoolTrades(poolAddress!),
     enabled: !!poolAddress,
-    refetchInterval: 6_000,
-    staleTime: 5_000,
+    refetchInterval: 3_000,
+    staleTime: 2_000,
   })
 
   useEffect(() => {
